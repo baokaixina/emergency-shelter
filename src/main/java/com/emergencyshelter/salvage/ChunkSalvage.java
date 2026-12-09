@@ -103,7 +103,7 @@ public final class ChunkSalvage {
             List<Long> recorded = recordedBySection.getOrDefault(sectionY, List.of());
             if (!section.contains("block_states", Tag.TAG_COMPOUND)) {
                 if (!recorded.isEmpty()) {
-                    recorded.forEach(record.states::remove);
+                    recorded.forEach(record::remove);
                     changed = true;
                 }
                 continue;
@@ -131,7 +131,7 @@ public final class ChunkSalvage {
             if (!anyUnknown && !anyPlaceholder) {
                 if (!recorded.isEmpty()) {
                     // 这一段里已经没有占位方块了（被玩家拆掉或替换），清理过期记录
-                    recorded.forEach(record.states::remove);
+                    recorded.forEach(record::remove);
                     changed = true;
                 }
                 continue;
@@ -183,7 +183,7 @@ public final class ChunkSalvage {
             }
             for (long pos : recorded) {
                 if (!stillPlaceholder.contains(pos) && !restored.contains(pos)) {
-                    record.states.remove(pos); // 过期记录
+                    record.remove(pos); // 过期记录
                 }
             }
             ListTag paletteTag = new ListTag();
@@ -329,6 +329,7 @@ public final class ChunkSalvage {
         long key = pos.asLong();
         CompoundTag state = record.states.remove(key);
         CompoundTag be = record.blockEntities.remove(key);
+        record.faults.remove(key);
         if (state == null && be == null) {
             return null;
         }

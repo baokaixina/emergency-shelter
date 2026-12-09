@@ -88,6 +88,12 @@ final class BlockRecord {
         return raw;
     }
 
+    void remove(long pos) {
+        states.remove(pos);
+        blockEntities.remove(pos);
+        faults.remove(pos);
+    }
+
     boolean isEmpty() {
         return states.isEmpty() && blockEntities.isEmpty();
     }
